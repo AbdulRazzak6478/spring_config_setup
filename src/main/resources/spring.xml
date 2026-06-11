@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id="car" class="org.example.Car" autowire="byType">
+
+<!--        autowire and auto type -->
+<!--        <constructor-arg type="org.example.Engine" ref="eng" />-->
+<!--        <constructor-arg type="int" value="6478" />-->
+
+<!--                <constructor-arg index="1" type="org.example.Engine" ref="eng" />-->
+<!--                <constructor-arg index="0" type="int" value="6478" />-->
+
+<!--                <constructor-arg  name="engine" type="org.example.Engine" ref="eng" />-->
+<!--                <constructor-arg name="modelNumber" type="int" value="87655" />-->
+
+<!--    <property name="modelNumber" value="84784"></property>-->
+<!--        <property name="engine" ref="eng"></property>-->
+
+            <property name="modelNumber" value="84784"></property>
+                <property name="spareConfig">
+                    <bean id="spare" class="org.example.Engine" primary="true">
+                    </bean>
+<!--                    Only acccees to this object => inner bean-->
+                </property>
+
+    </bean>
+
+<!--    <bean id="spare" class="org.example.SpareConfig">-->
+<!--    </bean>-->
+<!--    primary will come confirm when spring not able to find -->
+<!--    <bean id="spare" class="org.example.Engine">-->
+<!--    </bean>-->
+<!--    <bean id="spare" class="org.example.Engine" primary="true">-->
+<!--    </bean>-->
+
+
+<!--    This is Lazy init which allows us to achieve prototype object scoping -->
+<!--    <bean id="spareConfig" class="org.example.ElectricCar" lazy-init="true">-->
+<!--    </bean>-->
+
+<!--    when you have the lazy bean and non lazy bean dependent on lazy bean then it will create object of lazy bean as well-->
+
+    <bean id="spareConfig" class="org.example.ElectricCar" lazy-init="true">
+    </bean>
+
+
+</beans>
